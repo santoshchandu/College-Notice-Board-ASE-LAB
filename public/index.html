@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="College Notice Board — official announcements for students and staff." />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>College Notice Board</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8C%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">📌</span>
+        <div class="brand-text">
+          <h1>College Notice Board</h1>
+          <p>Official announcements for students and staff</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="newNoticeBtn" type="button">+ Post notice</button>
+    </header>
+
+    <main class="container">
+      <section class="toolbar" aria-label="Search and filters">
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search notices by title, text or author…"
+            autocomplete="off"
+            aria-label="Search notices"
+          />
+        </div>
+        <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+      </section>
+
+      <section class="stats" id="stats" aria-label="Notice statistics"></section>
+
+      <section class="grid" id="noticeGrid" aria-live="polite" aria-busy="false"></section>
+
+      <p class="empty" id="emptyState" hidden>
+        <span class="empty-emoji" aria-hidden="true">🗒️</span>
+        No notices match your filters yet.
+      </p>
+    </main>
+
+    <dialog class="dialog" id="noticeDialog" aria-labelledby="dialogTitle">
+      <form id="noticeForm" class="dialog-form" novalidate>
+        <header class="dialog-head">
+          <h2 id="dialogTitle">Post a notice</h2>
+          <button type="button" class="icon-btn" id="closeDialogBtn" aria-label="Close dialog">✕</button>
+        </header>
+
+        <div class="field">
+          <label for="titleInput">Title</label>
+          <input id="titleInput" name="title" type="text" maxlength="160" required placeholder="e.g. Mid-semester exam timetable released" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput" name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="authorInput">Posted by</label>
+            <input id="authorInput" name="author" type="text" maxlength="80" placeholder="Administration" />
+          </div>
+          <div class="field">
+            <label for="expiryInput">Expires on <span class="hint">(optional)</span></label>
+            <input id="expiryInput" name="expires_on" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bodyInput">Notice text</label>
+          <textarea id="bodyInput" name="body" rows="6" maxlength="5000" required placeholder="Write the full announcement…"></textarea>
+          <span class="hint" id="bodyCounter">0 / 5000</span>
+        </div>
+
+        <label class="checkbox">
+          <input id="pinnedInput" name="pinned" type="checkbox" />
+          <span>Pin to the top of the board</span>
+        </label>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <footer class="dialog-foot">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Publish notice</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

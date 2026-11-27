@@ -1,0 +1,14 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# SQLite database (created on first run)
+data/
+
+# Local secrets / keys
+mackey
+mackey.pub
+.env
+
+# OS noise
+.DS_Store

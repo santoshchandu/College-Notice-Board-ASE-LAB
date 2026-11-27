@@ -1,0 +1,22 @@
+{
+  "name": "college-notice-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "College Notice Board — a dependency-free Node.js + SQLite web application for campus announcements.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "notice-board",
+    "college",
+    "nodejs",
+    "sqlite"
+  ],
+  "license": "MIT"
+}
